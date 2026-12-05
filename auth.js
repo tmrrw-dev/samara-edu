@@ -47,7 +47,10 @@
           const displayName = document.querySelector('#authName').value.trim();
           const { data, error } = await this.client.auth.signUp({
             email, password,
-            options: { data: { display_name: displayName } }
+            options: {
+  data: { display_name: displayName },
+  emailRedirectTo: 'https://tmrrw-dev.github.io/samara-edu/'
+}
           });
           if (error) throw error;
           if (data.user && data.session) {
