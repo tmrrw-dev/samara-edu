@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101018" />
+  <title>SAMARA EDU — образовательная платформа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" data-page="home"><span class="brand-mark">S</span><span>SAMARA<span class="brand-light">EDU</span><small>LEARN WITH PURPOSE</small></span></a>
+      <div class="side-label">ОБУЧЕНИЕ</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-link" data-page="subjects"><span class="nav-icon">▤</span>Предметы</button>
+        <button class="nav-link" data-page="streak"><span class="nav-icon">♨</span>Моя серия</button>
+      </nav>
+      <div class="side-label side-label-spaced">АККАУНТ</div>
+      <nav class="nav-list">
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◎</span>Личный кабинет</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-orb">✦</div><b>Учись в своём темпе</b><p>Каждый пройденный урок — ещё один шаг вперёд.</p></div>
+        <button class="nav-link admin-link" data-page="admin"><span class="nav-icon">⚙</span>Администрирование</button>
+        <div class="sidebar-user"><div class="avatar">И</div><div><b>Иван</b><small>Студент</small></div><button class="dots" aria-label="Настройки">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb">SAMARA EDU <span>/</span> <b id="crumb">Главная</b></div><div class="top-actions"><button class="icon-button" title="Уведомления">♧<i></i></button><div class="top-avatar">И</div></div></header>
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span>ТВОЁ ОБРАЗОВАТЕЛЬНОЕ ПРОСТРАНСТВО</div><h1>С возвращением,<br><span>Иван.</span></h1><p class="muted intro">Продолжай двигаться к своим целям. Сегодня отличный день, чтобы узнать что-то новое.</p></div><div class="date-chip"><span>◷</span><div><small>СЕГОДНЯ</small><b id="todayDate">4 декабря</b></div></div></div>
+          <div class="hero-card"><div class="hero-copy"><span class="pill">ТВОЙ ПРОГРЕСС</span><h2>Большие цели<br>начинаются с малого.</h2><p>Выбери предмет и продолжи обучение с того места, где остановился.</p><button class="primary-btn" data-page="subjects">Перейти к предметам <span>↗</span></button></div><div class="hero-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-core">S<span>✦</span></div><div class="float-tag tag-top">✧  FOCUS</div><div class="float-tag tag-bottom">LEARN / GROW / REPEAT</div></div></div>
+          <div class="section-heading"><div><div class="eyebrow">ТВОЯ ПРОГРАММА</div><h2>Предметы</h2></div><button class="text-btn" data-page="subjects">Все предметы <span>→</span></button></div>
+          <div class="subject-grid" id="homeSubjects"></div>
+          <div class="bottom-grid"><div class="panel progress-panel"><div class="panel-head"><div><div class="eyebrow">ОБУЧЕНИЕ</div><h3>Твой прогресс</h3></div><span class="soft-icon">↗</span></div><div class="progress-summary"><div><strong id="completedCount">0</strong><small>уроков завершено</small></div><div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div></div><div class="progress-track"><span id="overallProgress"></span></div><div class="panel-foot"><span>Продолжай в том же духе</span><b id="progressCaption">Начни первый урок</b></div></div><div class="panel streak-panel"><div class="panel-head"><div><div class="eyebrow">ПОСЛЕДОВАТЕЛЬНОСТЬ</div><h3>Твоя серия</h3></div><span class="flame">♨</span></div><div class="streak-number"><strong id="streakCount">0</strong><span>дней подряд</span></div><div class="week-days" id="weekDays"></div><div class="streak-note">Занимайся каждый день, чтобы поддерживать свой ритм.</div></div></div>
+        </section>
+
+        <section class="page" id="page-subjects"><div class="page-title"><div class="eyebrow">ТВОЯ ПРОГРАММА</div><h1>Все предметы</h1><p class="muted">Выбирай дисциплину и продолжай обучение.</p></div><div class="subject-grid subject-grid-large" id="allSubjects"></div></section>
+
+        <section class="page" id="page-subject"><button class="back-link" data-page="subjects">← Все предметы</button><div id="subjectDetail"></div></section>
+
+        <section class="page" id="page-lesson"><button class="back-link" id="backToSubject">← К предмету</button><div id="lessonDetail"></div></section>
+
+        <section class="page" id="page-test"><div id="testDetail"></div></section>
+
+        <section class="page" id="page-streak"><div class="page-title"><div class="eyebrow">ТВОЯ ДИСЦИПЛИНА</div><h1>Моя серия</h1><p class="muted">Регулярность важнее скорости. Каждый учебный день имеет значение.</p></div><div class="streak-feature panel"><div class="streak-feature-top"><div><span class="pill">ТЕКУЩАЯ СЕРИЯ</span><div class="big-streak"><span>♨</span><strong id="bigStreak">0</strong><small>дней</small></div><p class="muted">Продолжай заниматься, чтобы не прерывать серию.</p></div><div class="streak-emblem">♨</div></div><div class="calendar-head"><h3>Активность за неделю</h3><span class="muted" id="weekRange"></span></div><div class="calendar-grid" id="streakCalendar"></div></div><div class="panel streak-rules"><h3>Как считается серия?</h3><div class="rule-row"><span class="rule-icon">▶</span><div><b>Смотри уроки</b><p>Заверши хотя бы один учебный урок за день.</p></div></div><div class="rule-row"><span class="rule-icon">✓</span><div><b>Проходи тесты</b><p>Результаты сохраняются в истории обучения.</p></div></div><div class="rule-row"><span class="rule-icon">♨</span><div><b>Возвращайся завтра</b><p>Занятия в последовательные календарные дни формируют серию.</p></div></div></div></section>
+
+        <section class="page" id="page-profile"><div class="page-title"><div class="eyebrow">АККАУНТ</div><h1>Личный кабинет</h1><p class="muted">Твой путь, достижения и результаты обучения.</p></div><div class="profile-layout"><div class="panel profile-card"><div class="profile-cover"></div><div class="profile-avatar">И</div><div class="profile-info"><h2>Иван</h2><p class="muted">Студент SAMARA EDU</p><button class="outline-btn" id="editName">Изменить имя</button></div><div class="profile-stats"><div><b id="profileLessons">0</b><small>уроков</small></div><div><b id="profileTests">0</b><small>тестов</small></div><div><b id="profileStreak">0</b><small>дней серии</small></div></div></div><div class="profile-main"><div class="panel"><div class="panel-head"><div><div class="eyebrow">ОБУЧЕНИЕ</div><h3>Мои предметы</h3></div></div><div id="profileSubjects" class="profile-subjects"></div></div><div class="panel history-panel"><div class="panel-head"><div><div class="eyebrow">АКТИВНОСТЬ</div><h3>История обучения</h3></div></div><div id="activityHistory" class="history-list"><div class="empty-state">Здесь появятся твои учебные действия.</div></div></div></div></div></section>
+
+        <section class="page" id="page-admin"><div class="page-title"><div class="eyebrow">УПРАВЛЕНИЕ ПЛАТФОРМОЙ</div><h1>Администрирование</h1><p class="muted">Добавляй материалы и управляй содержанием предметов.</p></div><div class="admin-notice">Демонстрационный режим: изменения сохраняются в этом браузере. Для публичного сайта потребуется серверное хранилище.</div><div class="admin-layout"><div class="panel admin-form"><div class="panel-head"><div><div class="eyebrow">КОНТЕНТ</div><h3>Добавить видеоурок</h3></div><span class="soft-icon">＋</span></div><form id="lessonForm"><label>Предмет<select id="lessonSubject" required></select></label><label>Название урока<input id="lessonTitle" placeholder="Например: Введение в тему" required maxlength="100"></label><label>Описание<textarea id="lessonDescription" placeholder="Кратко опиши содержание урока" rows="3"></textarea></label><label>Видео-файл<input id="lessonFile" type="file" accept="video/*"></label><div class="or-divider"><span>или укажи ссылку на видео</span></div><label>Ссылка на видео<input id="lessonUrl" type="url" placeholder="https://..."></label><label class="check-label"><input id="lessonRequired" type="checkbox" checked> Обязательный урок для допуска к тесту</label><button class="primary-btn full-btn" type="submit">Добавить урок <span>＋</span></button></form></div><div class="panel admin-form"><div class="panel-head"><div><div class="eyebrow">ПРОВЕРКА ЗНАНИЙ</div><h3>Создать тест</h3></div><span class="soft-icon">✎</span></div><form id="questionForm"><label>Предмет<select id="questionSubject" required></select></label><label>Вопрос<input id="questionText" placeholder="Введите формулировку вопроса" required></label><label>Вариант ответа 1<input id="answer0" required placeholder="Первый вариант"></label><label>Вариант ответа 2<input id="answer1" required placeholder="Второй вариант"></label><label>Вариант ответа 3<input id="answer2" placeholder="Третий вариант"></label><label>Вариант ответа 4<input id="answer3" placeholder="Четвёртый вариант"></label><label>Правильный ответ<select id="correctAnswer"><option value="0">Вариант 1</option><option value="1">Вариант 2</option><option value="2">Вариант 3</option><option value="3">Вариант 4</option></select></label><button class="primary-btn full-btn" type="submit">Добавить вопрос <span>＋</span></button></form></div></div><div class="panel admin-content"><div class="panel-head"><div><div class="eyebrow">СТРУКТУРА</div><h3>Материалы предметов</h3></div></div><div id="adminMaterials"></div></div></section>
+      </div>
+      <footer class="footer"><span>© 2026 SAMARA EDU</span><span>Знания открывают возможности <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
