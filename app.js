@@ -38,7 +38,30 @@ function setupTestMonitoring(){document.addEventListener('visibilitychange',()=>
 function renderProfile(){if(!$('#profileSubjects'))return;$('#profileLessons').textContent=completedCount();$('#profileTests').textContent=state.testResults.length;$('#profileStreak').textContent=currentStreak();$('#profileSubjects').innerHTML=SUBJECTS.map(s=>`<div class="profile-subject-row"><span class="subject-icon ${s.tone}">${s.icon}</span><div><b>${s.name}</b><small>${(state.lessons[s.id]||[]).filter(l=>state.completed.includes(l.id)).length} из ${(state.lessons[s.id]||[]).length} уроков</small></div><div class="mini-track"><span style="width:${subjectProgress(s.id)}%"></span></div></div>`).join('');const hist=state.history||[];$('#activityHistory').innerHTML=hist.length?hist.slice(0,8).map(h=>`<div class="history-item"><span class="history-bullet">✓</span><div><b>${escapeHtml(h.title)}</b><small>${escapeHtml(h.detail)} · ${new Date(h.date).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join(''):'<div class="empty-state">Здесь появятся твои учебные действия.</div>';}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));$('#mobileMenu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));$('#profileForm').addEventListener('submit',async e=>{e.preventDefault();const profile={display_name:$('#profileDisplayName').value.trim(),group_name:$('#profileGroup').value.trim(),bio:$('#profileBio').value.trim()};try{await window.SamaraAuth.updateProfile(profile);state.name=profile.display_name;renderProfileHeader();toast('Профиль сохранён');}catch(err){toast(err.message||'Не удалось сохранить профиль');}});
 $('#logoutButton').addEventListener('click',async()=>{try{await window.SamaraAuth.signOut();location.reload();}catch(err){toast(err.message||'Ошибка выхода');}});
-function renderProfileHeader(){const p=window.SamaraAuth?.profile||{};const name=p.display_name||state.name||'Студент';$('#profileName').textContent=name;$('#profileDisplayName').value=name;$('#profileEmail').textContent=window.SamaraAuth?.user?.email||'';$('#profileGroup').value=p.group_name||'';$('#profileBio').value=p.bio||'';$('#profileAvatar').textContent=name.trim().charAt(0).toUpperCase()||'S';$('.sidebar-user b').textContent=name;$('.sidebar-user small').textContent='Студент';$('.avatar').textContent=name.trim().charAt(0).toUpperCase()||'S';$('.top-avatar').textContent=name.trim().charAt(0).toUpperCase()||'S';}
+function renderProfileHeader(){
+  const p = window.SamaraAuth?.profile || {};
+  const user = window.SamaraAuth?.user || {};
+
+  const name =
+    p.display_name ||
+    user.user_metadata?.display_name ||
+    user.email?.split('@')[0] ||
+    'Студент';
+
+  state.name = name;
+
+  $('#homeUserName').textContent = name;
+  $('#profileName').textContent = name;
+  $('#profileDisplayName').value = name;
+  $('#profileEmail').textContent = user.email || '';
+  $('#profileGroup').value = p.group_name || '';
+  $('#profileBio').value = p.bio || '';
+  $('#profileAvatar').textContent = name.charAt(0).toUpperCase();
+  $('.sidebar-user b').textContent = name;
+  $('.sidebar-user small').textContent = 'Студент';
+  $('.avatar').textContent = name.charAt(0).toUpperCase();
+  $('.top-avatar').textContent = name.charAt(0).toUpperCase();
+}
 async function init(){const d=new Date();$('#todayDate').textContent=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});setupTestMonitoring();try{await window.SamaraAuth.init();if(!window.SamaraAuth.user){$('#authGate').hidden=false;return;}const remote=await window.SamaraAuth.loadLearningState();state=remote?{...seed(),...remote}:seed();localStorage.setItem(KEY,JSON.stringify(state));state.name=window.SamaraAuth.profile?.display_name||state.name;renderProfileHeader();renderDashboard();renderProfile();}catch(err){$('#authGate').hidden=false;$('#authError').textContent=err.message||'Не удалось подключиться к сервису авторизации';}}
 window.addEventListener('samara-authenticated',async()=>{try{const remote=await window.SamaraAuth.loadLearningState();state=remote?{...seed(),...remote}:seed();localStorage.setItem(KEY,JSON.stringify(state));state.name=window.SamaraAuth.profile?.display_name||state.name;$('#authGate').hidden=true;renderProfileHeader();renderDashboard();renderProfile();}catch(e){toast(e.message||'Не удалось загрузить профиль');}});
 init();
