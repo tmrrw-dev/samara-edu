@@ -6,32 +6,27 @@
 /* Authentication and student profile */
 .auth-gate{position:fixed;inset:0;z-index:100;background:rgba(9,9,15,.96);backdrop-filter:blur(18px);display:grid;place-items:center;padding:22px;overflow:auto}.auth-gate[hidden]{display:none}.auth-card{width:min(100%,460px);padding:34px;background:#1b1a26;border:1px solid #a78aff35;border-radius:22px;box-shadow:0 25px 90px #0009}.auth-brand{margin-bottom:30px}.auth-card h1{font:800 30px Manrope;margin:12px 0 7px}.auth-card>.muted{font-size:12px;line-height:1.6}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#11111a;border-radius:11px;margin:23px 0 18px}.auth-tab{border:0;background:transparent;color:#9290a3;border-radius:8px;padding:11px;font-size:11px;font-weight:700}.auth-tab.active{background:#a78aff20;color:#d4c6ff;box-shadow:inset 0 0 0 1px #a78aff45}.auth-card form,.profile-form{display:grid;gap:14px}.auth-card label,.profile-form label{display:grid;gap:7px;color:#aaa8ba;font-size:10px;font-weight:700}.auth-card input,.profile-form input,.profile-form textarea{width:100%;border:1px solid var(--line);background:#12121a;color:#eee;border-radius:9px;padding:12px;outline:none;font:inherit;font-size:12px}.auth-card input:focus,.profile-form input:focus,.profile-form textarea:focus{border-color:#9c7aff88}.auth-error{min-height:17px;margin:0;color:#ff9da9;font-size:10px;line-height:1.5}.auth-foot{border-top:1px solid var(--line);padding-top:15px;margin:10px 0 0;color:#77758a;font-size:9px;line-height:1.6}.auth-card .full-btn{margin-top:3px}.auth-card button:disabled{opacity:.6;cursor:wait}.profile-form{margin-top:18px}.profile-form textarea{resize:vertical;min-height:80px}.profile-form .primary-btn{justify-self:start}.profile-avatar{overflow:hidden}.sidebar-user small{max-width:130px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:520px){.auth-card{padding:25px 20px}.auth-card h1{font-size:25px}.profile-form .primary-btn{width:100%}}
-.nav-icon img {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
-}
-
-.flame img {
-  width: 35px;
-  height: 35px;
-  object-fit: contain;
-}
-
-.big-streak .bear-inline img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
+img[src*="bear-mascot"] {
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  display: block;
 }
 
 .streak-emblem img {
-  width: 110px;
-  height: 110px;
-  object-fit: contain;
+  width: 65px !important;
+  height: 65px !important;
+  max-width: 65px !important;
+  max-height: 65px !important;
 }
 
-.rule-icon img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
+.nav-icon,
+.flame,
+.big-streak .bear-inline,
+.rule-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
